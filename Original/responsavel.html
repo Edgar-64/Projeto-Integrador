@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>SilentHelp - Responsável</title>
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --roxo: #a65cff;
+    --roxo-claro: #c58aff;
+    --roxo-escuro: #6e32ad;
+
+    --fundo: #050507;
+    --card: #101015;
+    --card-2: #15151c;
+
+    --borda: #292933;
+
+    --branco: #ffffff;
+    --cinza: #aaaab3;
+    --cinza-escuro: #777781;
+
+    --verde: #55df91;
+
+    --vermelho: #ff5d73;
+    --vermelho-escuro: #b82f48;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(166, 92, 255, .15),
+            transparent 35%
+        ),
+        var(--fundo);
+
+    color: var(--branco);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* APP */
+
+.app {
+
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding:
+        25px
+        25px
+        120px;
+}
+
+/* HEADER */
+
+.header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.logo {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-heart {
+
+    width: 48px;
+    height: 48px;
+
+    color: var(--roxo);
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(166, 92, 255, .3)
+        );
+}
+
+.logo-text {
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -1px;
+}
+
+.logo-text .silent {
+    color: var(--roxo);
+}
+
+.logo-text .help {
+    color: white;
+}
+
+.responsible-badge {
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 16px;
+
+    border:
+        1px solid
+        rgba(166, 92, 255, .35);
+
+    border-radius: 20px;
+
+    background:
+        rgba(166, 92, 255, .09);
+
+    color: var(--roxo-claro);
+
+    font-size: 14px;
+}
+
+.responsible-badge span {
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--verde);
+
+    box-shadow:
+        0 0 8px
+        rgba(85, 223, 145, .6);
+}
+
+/* TITULO */
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+
+    font-size: 34px;
+
+    margin-bottom: 5px;
+}
+
+.page-title p {
+
+    color: var(--cinza);
+
+    font-size: 16px;
+}
+
+/* ALERTA */
+
+.alert-card {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    border:
+        1px solid
+        rgba(255, 93, 115, .55);
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 93, 115, .14),
+            rgba(120, 20, 40, .08)
+        );
+}
+
+.alert-icon {
+
+    width: 58px;
+    height: 58px;
+
+    min-width: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255, 93, 115, .16);
+
+    color: var(--vermelho);
+
+    font-size: 29px;
+}
+
+.alert-info {
+    flex: 1;
+}
+
+.alert-info h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 5px;
+}
+
+.alert-info p {
+
+    color: var(--cinza);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.alert-time {
+
+    color: var(--vermelho);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+/* GRID */
+
+.main-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.35fr
+        .65fr;
+
+    gap: 20px;
+
+    align-items: start;
+}
+
+/* CARD */
+
+.card {
+
+    border:
+        1px solid
+        var(--borda);
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #111116,
+            #0b0b10
+        );
+
+    overflow: hidden;
+}
+
+.card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 22px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.05);
+}
+
+.card-header h2 {
+
+    font-size: 20px;
+
+    font-weight: 500;
+}
+
+.live {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--verde);
+
+    font-size: 13px;
+}
+
+.live-dot {
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--verde);
+
+    box-shadow:
+        0 0 9px
+        rgba(85,223,145,.7);
+}
+
+/* MAPA */
+
+#map {
+
+    width: 100%;
+    height: 450px;
+
+    background: #17171c;
+}
+
+.map-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 16px 20px;
+}
+
+.location-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--cinza);
+
+    font-size: 14px;
+}
+
+.location-status strong {
+
+    color: white;
+
+    font-weight: 500;
+}
+
+.update-button {
+
+    border:
+        1px solid
+        rgba(166,92,255,.45);
+
+    background:
+        rgba(166,92,255,.09);
+
+    color: var(--roxo-claro);
+
+    padding: 11px 15px;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.update-button:hover {
+
+    background:
+        rgba(166,92,255,.17);
+
+    border-color:
+        var(--roxo);
+}
+
+/* PERFIL */
+
+.person-card {
+    padding: 22px;
+}
+
+.person {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.avatar {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--roxo),
+            var(--roxo-escuro)
+        );
+
+    font-size: 23px;
+
+    font-weight: 600;
+}
+
+.person h3 {
+
+    font-size: 20px;
+
+    margin-bottom: 4px;
+}
+
+.person p {
+
+    color: var(--cinza);
+
+    font-size: 14px;
+}
+
+/* INFORMACOES */
+
+.info-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.info-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border:
+        1px solid
+        #25252d;
+
+    border-radius: 15px;
+
+    background: #0d0d12;
+}
+
+.info-row-icon {
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        rgba(166,92,255,.12);
+
+    color: var(--roxo-claro);
+
+    font-size: 18px;
+}
+
+.info-row-text {
+    flex: 1;
+}
+
+.info-row-text small {
+
+    display: block;
+
+    color: var(--cinza-escuro);
+
+    font-size: 11px;
+
+    margin-bottom: 3px;
+}
+
+.info-row-text strong {
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+/* COORDENADAS */
+
+.coordinates {
+
+    margin-top: 18px;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(166,92,255,.07);
+
+    border:
+        1px solid
+        rgba(166,92,255,.2);
+}
+
+.coordinates-title {
+
+    color: var(--roxo-claro);
+
+    font-size: 13px;
+
+    margin-bottom: 8px;
+}
+
+.coordinates p {
+
+    color: var(--cinza);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+.coordinates strong {
+    color: white;
+}
+
+/* CONTATO */
+
+.contact-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.contact-button {
+
+    padding: 13px;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.call-button {
+
+    border: none;
+
+    background: var(--roxo);
+
+    color: white;
+}
+
+.message-button {
+
+    border:
+        1px solid
+        var(--borda);
+
+    background: #17171d;
+
+    color: var(--roxo-claro);
+}
+
+.contact-button:hover {
+
+    transform: translateY(-2px);
+}
+
+/* ATENDIMENTO */
+
+.attendance-card {
+
+    margin-top: 20px;
+
+    padding: 22px;
+}
+
+.attendance-card h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 7px;
+}
+
+.attendance-card p {
+
+    color: var(--cinza);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin-bottom: 17px;
+}
+
+.attend-button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #9b50e7,
+            #a85cff
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.attend-button:hover {
+
+    filter: brightness(1.1);
+
+    transform: translateY(-2px);
+}
+
+.finish-button {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 14px;
+
+    border:
+        1px solid
+        rgba(85,223,145,.4);
+
+    border-radius: 15px;
+
+    background:
+        rgba(85,223,145,.08);
+
+    color: var(--verde);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* HISTORICO */
+
+.history {
+    margin-top: 20px;
+}
+
+.history-item {
+
+    display: flex;
+
+    gap: 13px;
+
+    padding: 15px 20px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.05);
+}
+
+.history-icon {
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background:
+        rgba(166,92,255,.12);
+
+    color: var(--roxo-claro);
+}
+
+.history-item strong {
+
+    display: block;
+
+    font-size: 14px;
+
+    margin-bottom: 3px;
+}
+
+.history-item span {
+
+    color: var(--cinza);
+
+    font-size: 12px;
+}
+
+/* TOAST */
+
+.toast {
+
+    position: fixed;
+
+    left: 50%;
+    bottom: 30px;
+
+    transform:
+        translate(-50%, 30px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 5000;
+
+    padding: 14px 22px;
+
+    border-radius: 14px;
+
+    background: #19191f;
+
+    border:
+        1px solid
+        var(--roxo);
+
+    color: white;
+
+    transition: .3s;
+
+    text-align: center;
+
+    max-width: 90%;
+}
+
+.toast.show {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+}
+
+/* MODAL */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0,0,0,.78);
+
+    backdrop-filter: blur(7px);
+
+    z-index: 4000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    padding: 28px;
+
+    border-radius: 24px;
+
+    border:
+        1px solid
+        var(--roxo);
+
+    background:
+        linear-gradient(
+            145deg,
+            #1b1622,
+            #0c0c10
+        );
+
+    text-align: center;
+}
+
+.modal-icon {
+
+    font-size: 45px;
+
+    margin-bottom: 12px;
+}
+
+.modal-content h2 {
+    margin-bottom: 9px;
+}
+
+.modal-content p {
+
+    color: var(--cinza);
+
+    line-height: 1.5;
+
+    margin-bottom: 20px;
+}
+
+.modal-buttons {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+.modal-buttons button {
+
+    flex: 1;
+
+    padding: 13px;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+.cancel {
+
+    border:
+        1px solid
+        var(--borda);
+
+    background: #17171c;
+
+    color: white;
+}
+
+.confirm {
+
+    border: none;
+
+    background: var(--roxo);
+
+    color: white;
+}
+
+/* MODAL MENSAGEM */
+
+.message-modal-content {
+
+    text-align: left;
+}
+
+.message-modal-content h2 {
+    margin-bottom: 5px;
+}
+
+.message-modal-content p {
+    margin-bottom: 15px;
+}
+
+.message-input {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    resize: vertical;
+
+    padding: 14px;
+
+    border:
+        1px solid
+        var(--borda);
+
+    border-radius: 14px;
+
+    background: #0b0b10;
+
+    color: white;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 14px;
+}
+
+.message-input:focus {
+
+    border-color:
+        var(--roxo);
+}
+
+.message-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.message-actions button {
+
+    flex: 1;
+
+    padding: 13px;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+/* LOCALIZACAO DO RESPONSAVEL */
+
+.my-location-button {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 13px;
+
+    border:
+        1px solid
+        rgba(85,223,145,.35);
+
+    border-radius: 14px;
+
+    background:
+        rgba(85,223,145,.08);
+
+    color: var(--verde);
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 380px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .app {
+
+        padding:
+            18px
+            15px
+            100px;
+    }
+
+    .logo-text {
+        font-size: 25px;
+    }
+
+    .logo-heart {
+
+        width: 40px;
+        height: 40px;
+    }
+
+    .responsible-badge {
+
+        padding: 9px 11px;
+
+        font-size: 12px;
+    }
+
+    .page-title h1 {
+        font-size: 27px;
+    }
+
+    .alert-card {
+        align-items: flex-start;
+    }
+
+    .alert-time {
+        display: none;
+    }
+
+    #map {
+        height: 330px;
+    }
+
+    .map-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .update-button {
+        width: 100%;
+    }
+
+    .contact-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="app">
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+
+<svg
+    class="logo-heart"
+    viewBox="0 0 64 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+
+<path
+    d="M32 54
+    C27 50 7 38 7 21
+    C7 12 13 7 21 7
+    C26 7 30 10 32 14
+    C34 10 38 7 43 7
+    C51 7 57 12 57 21
+    C57 38 37 50 32 54Z"
+    stroke="currentColor"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+/>
+
+</svg>
+
+<div class="logo-text">
+
+<span class="silent">silent</span><span class="help">help</span>
+
+</div>
+
+</div>
+
+<div class="responsible-badge">
+
+<span></span>
+
+Modo Responsável
+
+</div>
+
+</header>
+
+
+<!-- TITULO -->
+
+<section class="page-title">
+
+<h1>Central de Segurança</h1>
+
+<p>
+Acompanhe a pessoa que pediu ajuda em tempo real.
+</p>
+
+</section>
+
+
+<!-- ALERTA -->
+
+<section class="alert-card">
+
+<div class="alert-icon">
+🚨
+</div>
+
+<div class="alert-info">
+
+<h2 id="alertTitle">
+Alerta de emergência recebido
+</h2>
+
+<p id="alertDescription">
+
+Julia solicitou ajuda.
+A localização está sendo compartilhada
+com você.
+
+</p>
+
+</div>
+
+<div class="alert-time">
+Há 2 min
+</div>
+
+</section>
+
+
+<!-- GRID -->
+
+<div class="main-grid">
+
+
+<!-- MAPA -->
+
+<section class="card">
+
+<div class="card-header">
+
+<h2>
+📍 Localização da pessoa
+</h2>
+
+<div class="live">
+
+<span class="live-dot"></span>
+
+<span id="liveText">AO VIVO</span>
+
+</div>
+
+</div>
+
+<div id="map"></div>
+
+<div class="map-footer">
+
+<div class="location-status">
+
+<span>📍</span>
+
+<div>
+
+Localização atual:
+
+<strong id="locationText">
+Atualizada agora
+</strong>
+
+</div>
+
+</div>
+
+<button
+    class="update-button"
+    onclick="atualizarLocalizacao()"
+>
+
+🔄 Atualizar localização
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- DADOS -->
+
+<div>
+
+<section class="card person-card">
+
+<div class="person">
+
+<div class="avatar">
+J
+</div>
+
+<div>
+
+<h3>Julia</h3>
+
+<p>Pessoa protegida</p>
+
+</div>
+
+</div>
+
+
+<div class="info-list">
+
+
+<div class="info-row">
+
+<div class="info-row-icon">
+📱
+</div>
+
+<div class="info-row-text">
+
+<small>DISPOSITIVO</small>
+
+<strong id="deviceStatus">
+Conectado
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="info-row">
+
+<div class="info-row-icon">
+🔋
+</div>
+
+<div class="info-row-text">
+
+<small>BATERIA</small>
+
+<strong>
+87%
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="info-row">
+
+<div class="info-row-icon">
+📡
+</div>
+
+<div class="info-row-text">
+
+<small>CONEXÃO</small>
+
+<strong>
+Sinal excelente
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="info-row">
+
+<div class="info-row-icon">
+📍
+</div>
+
+<div class="info-row-text">
+
+<small>GPS</small>
+
+<strong id="gpsStatus">
+Funcionando
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- COORDENADAS -->
+
+<div class="coordinates">
+
+<div class="coordinates-title">
+📍 Coordenadas atuais
+</div>
+
+<p>
+
+Latitude:
+<strong id="latitude">
+-23.026600
+</strong>
+
+<br>
+
+Longitude:
+<strong id="longitude">
+-45.555300
+</strong>
+
+</p>
+
+</div>
+
+
+<!-- CONTATO -->
+
+<div class="contact-buttons">
+
+<button
+    class="contact-button call-button"
+    onclick="ligar()"
+>
+
+📞 Ligar
+
+</button>
+
+
+<button
+    class="contact-button message-button"
+    onclick="abrirMensagem()"
+>
+
+💬 Mensagem
+
+</button>
+
+</div>
+
+
+<button
+    class="my-location-button"
+    onclick="minhaLocalizacao()"
+>
+
+📍 Ver minha localização no mapa
+
+</button>
+
+</section>
+
+
+<!-- ATENDIMENTO -->
+
+<section class="card attendance-card">
+
+<h2>
+Atendimento
+</h2>
+
+<p id="attendanceText">
+
+Você está acompanhando este alerta.
+Mantenha o contato com a pessoa
+e verifique a localização.
+
+</p>
+
+<button
+    class="attend-button"
+    id="attendButton"
+    onclick="confirmarAtendimento()"
+>
+
+✓ &nbsp; Estou acompanhando
+
+</button>
+
+
+<button
+    class="finish-button"
+    onclick="abrirFinalizacao()"
+>
+
+Encerrar atendimento
+
+</button>
+
+</section>
+
+</div>
+
+</div>
+
+
+<!-- HISTORICO -->
+
+<section class="card history">
+
+<div class="card-header">
+
+<h2>
+Histórico do alerta
+</h2>
+
+</div>
+
+
+<div class="history-item">
+
+<div class="history-icon">
+🚨
+</div>
+
+<div>
+
+<strong>
+Alerta recebido
+</strong>
+
+<span>
+Julia solicitou ajuda.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="history-item">
+
+<div class="history-icon">
+📍
+</div>
+
+<div>
+
+<strong>
+Localização compartilhada
+</strong>
+
+<span>
+Localização disponibilizada para o responsável.
+</span>
+
+</div>
+
+</div>
+
+
+<div class="history-item">
+
+<div class="history-icon">
+📱
+</div>
+
+<div>
+
+<strong>
+Dispositivo conectado
+</strong>
+
+<span>
+Comunicação estabelecida com o SilentHelp.
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- MODAL FINALIZAR -->
+
+<div
+    id="finishModal"
+    class="modal"
+>
+
+<div class="modal-content">
+
+<div class="modal-icon">
+✅
+</div>
+
+<h2>
+Encerrar atendimento?
+</h2>
+
+<p>
+
+Confirme somente se a situação estiver
+resolvida e não for mais necessário
+acompanhar a localização.
+
+</p>
+
+<div class="modal-buttons">
+
+<button
+    class="cancel"
+    onclick="fecharFinalizacao()"
+>
+Cancelar
+</button>
+
+<button
+    class="confirm"
+    onclick="finalizarAtendimento()"
+>
+Encerrar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL MENSAGEM -->
+
+<div
+    id="messageModal"
+    class="modal"
+>
+
+<div class="modal-content message-modal-content">
+
+<div class="modal-icon">
+💬
+</div>
+
+<h2>
+Mensagem para Julia
+</h2>
+
+<p>
+Digite uma mensagem para enviar.
+</p>
+
+<textarea
+    id="messageInput"
+    class="message-input"
+    placeholder="Digite sua mensagem..."
+></textarea>
+
+<div class="message-actions">
+
+<button
+    class="cancel"
+    onclick="fecharMensagem()"
+>
+Cancelar
+</button>
+
+<button
+    class="confirm"
+    onclick="enviarMensagem()"
+>
+Enviar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<script>
+
+/* =====================================================
+   CONFIGURAÇÃO
+===================================================== */
+
+/*
+    COLOQUE AQUI O TELEFONE REAL DA PESSOA PROTEGIDA.
+
+    Exemplo:
+    +5512999999999
+
+    Não coloque espaços.
+*/
+
+const telefoneJulia = "+5512999999999";
+
+
+/* =====================================================
+   LOCALIZAÇÃO DA JULIA
+===================================================== */
+
+let latitude = -23.0266;
+let longitude = -45.5553;
+
+
+/* =====================================================
+   MAPA
+===================================================== */
+
+const map = L.map("map").setView(
+    [latitude, longitude],
+    16
+);
+
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+    }
+).addTo(map);
+
+
+/* =====================================================
+   ÍCONE
+===================================================== */
+
+const heartIcon = L.divIcon({
+
+    className: "",
+
+    html: `
+
+        <div style="
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(166,92,255,.18);
+            border:2px solid #c58aff;
+            box-shadow:0 0 25px rgba(166,92,255,.5);
+        ">
+
+            <div style="
+                width:42px;
+                height:42px;
+                border-radius:50%;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                background:#a65cff;
+                color:white;
+                font-size:23px;
+                box-shadow:0 0 18px rgba(166,92,255,.7);
+            ">
+
+                ♥️
+
+            </div>
+
+        </div>
+
+    `,
+
+    iconSize: [70,70],
+
+    iconAnchor: [35,35]
+
+});
+
+
+/* =====================================================
+   MARCADOR
+===================================================== */
+
+let personMarker = L.marker(
+    [latitude, longitude],
+    {
+        icon: heartIcon
+    }
+).addTo(map);
+
+
+/* =====================================================
+   PRECISÃO
+===================================================== */
+
+let accuracyCircle = L.circle(
+    [latitude, longitude],
+    {
+        radius: 120,
+
+        color: "#a65cff",
+
+        fillColor: "#a65cff",
+
+        fillOpacity: .08,
+
+        weight: 1
+    }
+).addTo(map);
+
+
+/* =====================================================
+   POPUP
+===================================================== */
+
+personMarker.bindPopup(`
+
+<strong>Julia</strong>
+
+<br>
+
+Pessoa que pediu ajuda
+
+<br>
+
+<small>
+Localização compartilhada
+</small>
+
+`);
+
+
+/* =====================================================
+   ATUALIZAR LOCALIZAÇÃO
+===================================================== */
+
+function atualizarLocalizacao() {
+
+    const botao =
+        document.querySelector(".update-button");
+
+    botao.innerHTML =
+        "⏳ Atualizando...";
+
+    botao.disabled = true;
+
+
+    setTimeout(() => {
+
+        /*
+            SIMULAÇÃO.
+
+            Quando o backend for conectado,
+            estes valores serão recebidos
+            do dispositivo da Julia.
+        */
+
+        latitude +=
+            (Math.random() - .5) * .001;
+
+        longitude +=
+            (Math.random() - .5) * .001;
+
+
+        atualizarMapa(
+            latitude,
+            longitude
+        );
+
+
+        document
+            .getElementById("locationText")
+            .textContent =
+            "Atualizada agora";
+
+
+        botao.innerHTML =
+            "✓ Localização atualizada";
+
+
+        mostrarMensagem(
+            "Localização atualizada."
+        );
+
+
+        setTimeout(() => {
+
+            botao.innerHTML =
+                "🔄 Atualizar localização";
+
+            botao.disabled = false;
+
+        }, 1800);
+
+    }, 800);
+}
+
+
+/* =====================================================
+   ATUALIZAR MAPA
+===================================================== */
+
+function atualizarMapa(lat, lng) {
+
+    personMarker.setLatLng(
+        [lat,lng]
+    );
+
+    accuracyCircle.setLatLng(
+        [lat,lng]
+    );
+
+    map.setView(
+        [lat,lng],
+        16
+    );
+
+    document
+        .getElementById("latitude")
+        .textContent =
+        lat.toFixed(6);
+
+    document
+        .getElementById("longitude")
+        .textContent =
+        lng.toFixed(6);
+}
+
+
+/* =====================================================
+   ATUALIZAÇÃO AUTOMÁTICA
+===================================================== */
+
+setInterval(() => {
+
+    /*
+        Somente demonstração.
+
+        Remova esta parte quando
+        conectar o backend real.
+    */
+
+    latitude +=
+        (Math.random() - .5) * .0002;
+
+    longitude +=
+        (Math.random() - .5) * .0002;
+
+
+    atualizarMapa(
+        latitude,
+        longitude
+    );
+
+    document
+        .getElementById("locationText")
+        .textContent =
+        "Atualizada agora";
+
+},10000);
+
+
+/* =====================================================
+   LIGAR DE VERDADE
+===================================================== */
+
+function ligar() {
+
+    /*
+        Em celular:
+        abre o aplicativo de telefone.
+
+        Em computador:
+        depende de um aplicativo
+        compatível com chamadas.
+    */
+
+    if (
+        !telefoneJulia ||
+        telefoneJulia === "+5512999999999"
+    ) {
+
+        mostrarMensagem(
+            "Cadastre o telefone da Julia no código."
+        );
+
+        return;
+    }
+
+
+    window.location.href =
+        "tel:" + telefoneJulia;
+}
+
+
+/* =====================================================
+   ABRIR MENSAGEM
+===================================================== */
+
+function abrirMensagem() {
+
+    document
+        .getElementById("messageModal")
+        .classList
+        .add("show");
+
+    document
+        .getElementById("messageInput")
+        .focus();
+}
+
+
+/* =====================================================
+   FECHAR MENSAGEM
+===================================================== */
+
+function fecharMensagem() {
+
+    document
+        .getElementById("messageModal")
+        .classList
+        .remove("show");
+
+}
+
+
+/* =====================================================
+   ENVIAR MENSAGEM
+===================================================== */
+
+function enviarMensagem() {
+
+    const mensagem =
+        document
+        .getElementById("messageInput")
+        .value
+        .trim();
+
+
+    if (!mensagem) {
+
+        mostrarMensagem(
+            "Digite uma mensagem primeiro."
+        );
+
+        return;
+    }
+
+
+    /*
+        Abre o WhatsApp com a mensagem
+        já preenchida.
+
+        Depois você pode trocar isso
+        por um chat interno.
+    */
+
+    const url =
+        "https://wa.me/" +
+        telefoneJulia.replace(/\D/g,"") +
+        "?text=" +
+        encodeURIComponent(mensagem);
+
+
+    if (
+        !telefoneJulia ||
+        telefoneJulia === "+5512999999999"
+    ) {
+
+        mostrarMensagem(
+            "Cadastre o telefone da Julia primeiro."
+        );
+
+        return;
+    }
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+
+    document
+        .getElementById("messageInput")
+        .value = "";
+
+
+    fecharMensagem();
+
+
+    mostrarMensagem(
+        "Abrindo WhatsApp..."
+    );
+}
+
+
+/* =====================================================
+   LOCALIZAÇÃO DO RESPONSÁVEL
+===================================================== */
+
+function minhaLocalizacao() {
+
+    if (
+        !navigator.geolocation
+    ) {
+
+        mostrarMensagem(
+            "Seu navegador não suporta localização."
+        );
+
+        return;
+    }
+
+
+    mostrarMensagem(
+        "Obtendo sua localização..."
+    );
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const minhaLat =
+                position.coords.latitude;
+
+            const minhaLng =
+                position.coords.longitude;
+
+
+            /*
+                Cria marcador do responsável.
+            */
+
+            if (
+                window.myMarker
+            ) {
+
+                window.myMarker.remove();
+
+            }
+
+
+            window.myMarker =
+                L.marker(
+                    [minhaLat,minhaLng]
+                )
+                .addTo(map)
+                .bindPopup(
+                    "<strong>Você</strong><br>Localização do responsável."
+                )
+                .openPopup();
+
+
+            map.setView(
+                [minhaLat,minhaLng],
+                15
+            );
+
+
+            mostrarMensagem(
+                "Sua localização foi encontrada."
+            );
+
+        },
+
+        function(error) {
+
+            let mensagem =
+                "Não foi possível obter sua localização.";
+
+            if (
+                error.code === 1
+            ) {
+
+                mensagem =
+                    "Permita o acesso à localização no navegador.";
+
+            }
+
+
+            mostrarMensagem(mensagem);
+
+        },
+
+        {
+            enableHighAccuracy: true,
+
+            timeout: 10000,
+
+            maximumAge: 0
+        }
+
+    );
+}
+
+
+/* =====================================================
+   CONFIRMAR ATENDIMENTO
+===================================================== */
+
+function confirmarAtendimento() {
+
+    const texto =
+        document.getElementById(
+            "attendanceText"
+        );
+
+
+    texto.textContent =
+        "Você confirmou que está acompanhando Julia. A localização continuará disponível enquanto o alerta estiver ativo.";
+
+
+    const botao =
+        document.getElementById(
+            "attendButton"
+        );
+
+
+    botao.innerHTML =
+        "✓ Atendimento confirmado";
+
+
+    botao.style.background =
+        "rgba(85,223,145,.12)";
+
+
+    botao.style.color =
+        "#55df91";
+
+
+    botao.style.border =
+        "1px solid rgba(85,223,145,.4)";
+
+
+    mostrarMensagem(
+        "Atendimento confirmado."
+    );
+}
+
+
+/* =====================================================
+   MODAL FINALIZAÇÃO
+===================================================== */
+
+function abrirFinalizacao() {
+
+    document
+        .getElementById("finishModal")
+        .classList
+        .add("show");
+}
+
+
+function fecharFinalizacao() {
+
+    document
+        .getElementById("finishModal")
+        .classList
+        .remove("show");
+}
+
+
+/* =====================================================
+   FINALIZAR ATENDIMENTO
+===================================================== */
+
+function finalizarAtendimento() {
+
+    fecharFinalizacao();
+
+
+    document
+        .querySelector(".alert-card")
+        .style.borderColor =
+        "rgba(85,223,145,.4)";
+
+
+    document
+        .querySelector(".alert-card")
+        .style.background =
+        "rgba(85,223,145,.08)";
+
+
+    document
+        .getElementById("alertTitle")
+        .textContent =
+        "Atendimento encerrado";
+
+
+    document
+        .getElementById("alertDescription")
+        .textContent =
+        "O acompanhamento deste alerta foi encerrado.";
+
+
+    document
+        .getElementById("liveText")
+        .textContent =
+        "ENCERRADO";
+
+
+    document
+        .querySelector(".live")
+        .style.color =
+        "#aaaab3";
+
+
+    document
+        .querySelector(".live-dot")
+        .style.background =
+        "#aaaab3";
+
+
+    mostrarMensagem(
+        "Atendimento encerrado."
+    );
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimeout;
+
+function mostrarMensagem(mensagem) {
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent =
+        mensagem;
+
+
+    toast.classList.add("show");
+
+
+    clearTimeout(
+        toastTimeout
+    );
+
+
+    toastTimeout =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        },3000);
+}
+
+
+/* =====================================================
+   FECHAR MODAIS AO CLICAR FORA
+===================================================== */
+
+document
+    .getElementById("finishModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                fecharFinalizacao();
+
+            }
+
+        }
+    );
+
+
+document
+    .getElementById("messageModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+
+                fecharMensagem();
+
+            }
+
+        }
+    );
+
+
+/* =====================================================
+   ESC
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            fecharFinalizacao();
+
+            fecharMensagem();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
