@@ -12,7 +12,6 @@
 
     <title>SilentHelp - Cadastro</title>
 
-
     <style>
 
         /* =====================================================
@@ -127,6 +126,8 @@
 
             display: flex;
 
+            flex-direction: column;
+
             justify-content: center;
 
             align-items: center;
@@ -138,11 +139,15 @@
         }
 
 
+        /* =====================================================
+           CORAÇÃO
+        ===================================================== */
+
         .logo-icon {
 
-            width: 48px;
+            width: 58px;
 
-            height: 48px;
+            height: 58px;
 
             display: flex;
 
@@ -150,7 +155,7 @@
 
             justify-content: center;
 
-            border-radius: 15px;
+            border-radius: 17px;
 
             background:
                 rgba(166, 92, 255, .13);
@@ -162,33 +167,55 @@
             color:
                 var(--roxo-claro);
 
+            box-shadow:
+                0 8px 30px
+                rgba(166, 92, 255, .08);
+
         }
 
 
         .logo-icon svg {
 
-            width: 28px;
+            width: 34px;
 
-            height: 28px;
+            height: 34px;
 
         }
 
+
+        /* =====================================================
+           TEXTO LOGO
+        ===================================================== */
 
         .logo-text {
 
-            font-size: 25px;
+            font-size: 28px;
 
             font-weight: 700;
 
-            letter-spacing: -.5px;
+            letter-spacing: -.7px;
+
+            line-height: 1;
+
+            color: var(--branco);
 
         }
 
 
-        .logo-text span {
+        /* SILENT EM ROXO */
 
-            color:
-                var(--roxo-claro);
+        .logo-text .silent {
+
+            color: var(--roxo);
+
+        }
+
+
+        /* HELP EM BRANCO */
+
+        .logo-text .help {
+
+            color: var(--branco);
 
         }
 
@@ -1071,6 +1098,33 @@
             }
 
 
+            .logo-icon {
+
+                width: 52px;
+
+                height: 52px;
+
+                border-radius: 15px;
+
+            }
+
+
+            .logo-icon svg {
+
+                width: 30px;
+
+                height: 30px;
+
+            }
+
+
+            .logo-text {
+
+                font-size: 25px;
+
+            }
+
+
             .register-card {
 
                 padding:
@@ -1158,6 +1212,9 @@
 
     <div class="logo">
 
+
+        <!-- CORAÇÃO -->
+
         <div class="logo-icon">
 
             <svg
@@ -1193,9 +1250,11 @@
         </div>
 
 
+        <!-- TÍTULO -->
+
         <div class="logo-text">
 
-            Silent<span>Help</span>
+            <span class="silent">Silent</span><span class="help">Help</span>
 
         </div>
 
@@ -1761,9 +1820,7 @@
 
         <div id="areaProtegida">
 
-
             <section class="form-section">
-
 
                 <div class="section-label">
 
@@ -1801,7 +1858,6 @@
 
 
                 <div class="emergency-card">
-
 
                     <div class="emergency-info">
 
@@ -1942,7 +1998,6 @@
 
             </section>
 
-
         </div>
 
 
@@ -1953,9 +2008,7 @@
 
         <div id="areaResponsavel">
 
-
             <section class="form-section">
-
 
                 <div class="section-label">
 
@@ -2048,9 +2101,7 @@
                 <div class="form-group">
 
                     <label for="codigoConvite">
-
                         Código de convite
-
                     </label>
 
 
@@ -2094,14 +2145,13 @@
                 </div>
 
 
+
                 <!-- RELAÇÃO -->
 
                 <div class="form-group">
 
                     <label for="relacao">
-
                         Relação com a pessoa
-
                     </label>
 
 
@@ -2142,7 +2192,6 @@
                 </div>
 
             </section>
-
 
         </div>
 
@@ -2263,7 +2312,6 @@
 
 
 <script>
-
 
     /* =====================================================
        ALTERAR TIPO DE CONTA

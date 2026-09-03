@@ -572,6 +572,95 @@
 
 
         /* =====================================================
+           CÓDIGO DO RESPONSÁVEL
+        ===================================================== */
+
+        .responsible-card {
+
+            padding: 20px;
+
+            border:
+                1px solid
+                var(--borda);
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #111116,
+                    #0c0c10
+                );
+
+            margin-bottom: 25px;
+
+        }
+
+        .responsible-card p {
+            color: var(--cinza);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .code-box-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .code-display {
+            flex: 1;
+            padding: 14px;
+            background: var(--fundo);
+            border: 1px dashed var(--roxo);
+            border-radius: 14px;
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            color: var(--roxo-claro);
+        }
+
+        .action-code-btn {
+            padding: 14px 18px;
+            border: none;
+            border-radius: 14px;
+            background: var(--roxo);
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .action-code-btn:hover {
+            background: var(--roxo-claro);
+        }
+
+        .action-code-btn.secondary {
+            background: rgba(166, 92, 255, 0.15);
+            color: var(--roxo-claro);
+            border: 1px solid rgba(166, 92, 255, 0.3);
+        }
+
+        .action-code-btn.secondary:hover {
+            background: rgba(166, 92, 255, 0.25);
+        }
+
+        .code-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .code-actions button {
+            flex: 1;
+        }
+
+
+        /* =====================================================
            AJUDA E SUPORTE
         ===================================================== */
 
@@ -1536,6 +1625,32 @@
 
 
         <!-- =================================================
+             CÓDIGO PARA O RESPONSÁVEL
+        ================================================== -->
+
+        <section class="info-section">
+
+            <h2 class="section-title">
+                Código para o Responsável
+            </h2>
+
+            <div class="responsible-card">
+                <p>Gere um código de vínculo para o responsável utilizar ao criar a conta dele no sistema:</p>
+                
+                <div class="code-box-wrapper">
+                    <div class="code-display" id="codigoResponsavelDisplay">-------</div>
+                </div>
+
+                <div class="code-actions">
+                    <button class="action-code-btn secondary" onclick="gerarCodigoResponsavel()">Gerar Código</button>
+                    <button class="action-code-btn" onclick="copiarCodigoResponsavel()">Copiar Código</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
              AJUDA E SUPORTE
         ================================================== -->
 
@@ -2058,6 +2173,48 @@
 
 
         /* =====================================================
+           GERENCIAR CÓDIGO DO RESPONSÁVEL
+        ===================================================== */
+
+        function gerarCodigoResponsavel() {
+            // Gera um código alfanumérico aleatório de 6 caracteres maiúsculos
+            const caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let codigo = "";
+            for (let i = 0; i < 6; i++) {
+                codigo += caracteres.charAt(Math.floor(Math.random() * caracteres.length));
+            }
+
+            // Salva no localStorage para persistir caso mude de página
+            localStorage.setItem("silenthelpCodigoResponsavel", codigo);
+
+            document.getElementById("codigoResponsavelDisplay").textContent = codigo;
+            mostrarMensagem("Novo código gerado com sucesso!");
+        }
+
+        function carregarCodigoResponsavel() {
+            const codigoSalvo = localStorage.getItem("silenthelpCodigoResponsavel");
+            if (codigoSalvo) {
+                document.getElementById("codigoResponsavelDisplay").textContent = codigoSalvo;
+            }
+        }
+
+        function copiarCodigoResponsavel() {
+            const codigo = document.getElementById("codigoResponsavelDisplay").textContent;
+            
+            if (codigo === "-------" || !codigo) {
+                mostrarMensagem("Gere um código primeiro.");
+                return;
+            }
+
+            navigator.clipboard.writeText(codigo).then(() => {
+                mostrarMensagem("Código copiado para a área de transferência!");
+            }).catch(() => {
+                mostrarMensagem("Erro ao copiar o código.");
+            });
+        }
+
+
+        /* =====================================================
            EDITAR NOME
         ===================================================== */
 
@@ -2345,6 +2502,8 @@
                 carregarDados();
 
                 carregarFotoPerfil();
+
+                carregarCodigoResponsavel();
 
             }
         );

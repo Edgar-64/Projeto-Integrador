@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>SilentHelp - Esqueci a senha</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   CORES
+===================================================== */
+
+:root {
+
+    --roxo: #a65cff;
+    --roxo-claro: #c58aff;
+    --roxo-escuro: #6e32ad;
+
+    --fundo: #050507;
+    --card: #101015;
+
+    --borda: #292933;
+
+    --branco: #ffffff;
+    --cinza: #aaaab3;
+    --cinza-escuro: #777781;
+
+    --verde: #55df91;
+    --vermelho: #ff5d73;
+
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(166, 92, 255, .20),
+            transparent 38%
+        ),
+
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(110, 50, 173, .10),
+            transparent 35%
+        ),
+
+        var(--fundo);
+
+    color: var(--branco);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.page {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    text-align: center;
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* =====================================================
+   CORAÇÃO
+===================================================== */
+
+.logo-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 17px;
+
+    background:
+        rgba(166, 92, 255, .13);
+
+    border:
+        1px solid
+        rgba(166, 92, 255, .3);
+
+    color:
+        var(--roxo-claro);
+
+    box-shadow:
+        0 8px 30px
+        rgba(166, 92, 255, .08);
+
+}
+
+
+.logo-icon svg {
+
+    width: 34px;
+
+    height: 34px;
+
+}
+
+
+/* =====================================================
+   TEXTO DO LOGO
+===================================================== */
+
+.logo-text {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    letter-spacing: -.7px;
+
+    line-height: 1;
+
+}
+
+
+/* SILENT = ROXO */
+
+.logo-text .silent {
+
+    color:
+        var(--roxo);
+
+}
+
+
+/* HELP = BRANCO */
+
+.logo-text .help {
+
+    color:
+        var(--branco);
+
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card {
+
+    padding: 35px;
+
+    border:
+        1px solid
+        var(--borda);
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(20,20,27,.98),
+            rgba(10,10,14,.98)
+        );
+
+    box-shadow:
+
+        0 25px 70px
+        rgba(0,0,0,.45);
+
+}
+
+
+/* =====================================================
+   ÍCONE DA RECUPERAÇÃO
+===================================================== */
+
+.icon-container {
+
+    width: 76px;
+
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 22px;
+
+    border-radius: 22px;
+
+    background:
+        rgba(166,92,255,.12);
+
+    border:
+        1px solid
+        rgba(166,92,255,.25);
+
+    color:
+        var(--roxo-claro);
+
+    font-size: 34px;
+
+    box-shadow:
+
+        0 0 30px
+        rgba(166,92,255,.08);
+
+}
+
+
+/* =====================================================
+   TÍTULO
+===================================================== */
+
+h1 {
+
+    font-size: 27px;
+
+    margin-bottom: 10px;
+
+    letter-spacing: -.4px;
+
+}
+
+
+.subtitle {
+
+    color:
+        var(--cinza);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 28px;
+
+}
+
+
+/* =====================================================
+   FORMULÁRIO
+===================================================== */
+
+.form {
+
+    text-align: left;
+
+}
+
+
+.label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color:
+        #dddde4;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.input-container {
+
+    position: relative;
+
+    margin-bottom: 17px;
+
+}
+
+
+.input-icon {
+
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    font-size: 17px;
+
+    opacity: .75;
+
+}
+
+
+input {
+
+    width: 100%;
+
+    height: 52px;
+
+    padding:
+        0 15px 0 45px;
+
+    border:
+        1px solid
+        var(--borda);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background:
+        #0b0b10;
+
+    color:
+        white;
+
+    font-family:
+        inherit;
+
+    font-size: 14px;
+
+    transition: .2s;
+
+}
+
+
+input::placeholder {
+
+    color:
+        #62626c;
+
+}
+
+
+input:focus {
+
+    border-color:
+        var(--roxo);
+
+    box-shadow:
+
+        0 0 0 3px
+        rgba(166,92,255,.10);
+
+}
+
+
+/* =====================================================
+   BOTÃO
+===================================================== */
+
+.submit-button {
+
+    width: 100%;
+
+    height: 52px;
+
+    margin-top: 4px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--roxo-escuro),
+            var(--roxo)
+        );
+
+    color:
+        white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+    box-shadow:
+
+        0 8px 25px
+        rgba(166,92,255,.18);
+
+}
+
+
+.submit-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    filter:
+        brightness(1.08);
+
+}
+
+
+.submit-button:active {
+
+    transform:
+        translateY(0);
+
+}
+
+
+.submit-button:disabled {
+
+    cursor:
+        not-allowed;
+
+    transform:
+        none;
+
+    filter:
+        none;
+
+    opacity: .7;
+
+}
+
+
+/* =====================================================
+   VOLTAR
+===================================================== */
+
+.back {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 22px;
+
+    color:
+        var(--roxo-claro);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: .2s;
+
+}
+
+
+.back:hover {
+
+    color:
+        white;
+
+}
+
+
+/* =====================================================
+   MENSAGEM DE SUCESSO
+===================================================== */
+
+.success {
+
+    display: none;
+
+    text-align: center;
+
+}
+
+
+.success.show {
+
+    display: block;
+
+}
+
+
+.success-icon {
+
+    width: 76px;
+
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(85,223,145,.10);
+
+    border:
+        1px solid
+        rgba(85,223,145,.35);
+
+    color:
+        var(--verde);
+
+    font-size: 32px;
+
+}
+
+
+.success h2 {
+
+    font-size: 23px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.success p {
+
+    color:
+        var(--cinza);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 22px;
+
+}
+
+
+.new-email {
+
+    color:
+        white;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   BOTÃO VOLTAR LOGIN
+===================================================== */
+
+.login-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 50px;
+
+    border:
+        1px solid
+        rgba(166,92,255,.4);
+
+    border-radius: 14px;
+
+    background:
+        rgba(166,92,255,.08);
+
+    color:
+        var(--roxo-claro);
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: .2s;
+
+}
+
+
+.login-button:hover {
+
+    background:
+        rgba(166,92,255,.16);
+
+    border-color:
+        var(--roxo);
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast {
+
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translate(-50%, 20px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    width:
+        max-content;
+
+    max-width:
+        90%;
+
+    padding:
+        13px 18px;
+
+    border:
+        1px solid
+        var(--roxo);
+
+    border-radius: 13px;
+
+    background:
+        #17171d;
+
+    color:
+        white;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    transition: .3s;
+
+    z-index: 1000;
+
+}
+
+
+.toast.show {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+
+}
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media (max-width: 500px) {
+
+    body {
+
+        padding:
+            15px;
+
+    }
+
+
+    .logo {
+
+        margin-bottom:
+            25px;
+
+    }
+
+
+    .logo-icon {
+
+        width:
+            52px;
+
+        height:
+            52px;
+
+        border-radius:
+            15px;
+
+    }
+
+
+    .logo-icon svg {
+
+        width:
+            30px;
+
+        height:
+            30px;
+
+    }
+
+
+    .logo-text {
+
+        font-size:
+            25px;
+
+    }
+
+
+    .card {
+
+        padding:
+            27px 21px;
+
+        border-radius:
+            23px;
+
+    }
+
+
+    h1 {
+
+        font-size:
+            24px;
+
+    }
+
+
+    .icon-container {
+
+        width:
+            68px;
+
+        height:
+            68px;
+
+        font-size:
+            29px;
+
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .logo-text {
+
+        font-size:
+            23px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <!-- =================================================
+         LOGO
+    ================================================== -->
+
+    <div class="logo">
+
+
+        <!-- CORAÇÃO -->
+
+        <div class="logo-icon">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+            >
+
+                <path
+                    d="M20.8 8.7
+                       C20.8 13.8
+                       12 20
+                       12 20
+                       S3.2 13.8
+                       3.2 8.7
+                       C3.2 5.9
+                       5.4 4
+                       8 4
+                       C9.7 4
+                       11.1 4.9
+                       12 6.2
+                       C12.9 4.9
+                       14.3 4
+                       16 4
+                       C18.6 4
+                       20.8 5.9
+                       20.8 8.7Z"
+                />
+
+            </svg>
+
+        </div>
+
+
+        <!-- LOGO: SILENT ROXO / HELP BRANCO -->
+
+        <div class="logo-text">
+
+            <span class="silent">Silent</span><span class="help">Help</span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         CARD
+    ================================================== -->
+
+    <div class="card">
+
+
+        <!-- =================================================
+             FORMULÁRIO
+        ================================================== -->
+
+        <div id="recoveryForm">
+
+
+            <!-- ÍCONE -->
+
+            <div class="icon-container">
+
+                🔐
+
+            </div>
+
+
+            <!-- TÍTULO -->
+
+            <h1>
+
+                Esqueceu sua senha?
+
+            </h1>
+
+
+            <!-- DESCRIÇÃO -->
+
+            <p class="subtitle">
+
+                Não se preocupe. Digite o e-mail
+                cadastrado na sua conta e enviaremos
+                as instruções para recuperar o acesso.
+
+            </p>
+
+
+            <!-- FORM -->
+
+            <form
+                class="form"
+                onsubmit="enviarRecuperacao(event)"
+            >
+
+
+                <label
+                    class="label"
+                    for="email"
+                >
+
+                    E-mail
+
+                </label>
+
+
+                <div class="input-container">
+
+
+                    <span class="input-icon">
+
+                        ✉️
+
+                    </span>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="submitButton"
+                >
+
+                    Enviar instruções
+
+                </button>
+
+
+            </form>
+
+
+            <!-- VOLTAR -->
+
+            <a
+                href="login.html"
+                class="back"
+            >
+
+                ← Voltar para o login
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SUCESSO
+        ================================================== -->
+
+        <div
+            id="success"
+            class="success"
+        >
+
+
+            <div class="success-icon">
+
+                ✓
+
+            </div>
+
+
+            <h2>
+
+                E-mail enviado!
+
+            </h2>
+
+
+            <p>
+
+                Enviamos as instruções de recuperação
+                para:
+
+                <br><br>
+
+                <span
+                    id="emailConfirm"
+                    class="new-email"
+                ></span>
+
+                <br><br>
+
+                Verifique sua caixa de entrada e siga
+                as instruções para criar uma nova senha.
+
+            </p>
+
+
+            <a
+                href="login.html"
+                class="login-button"
+            >
+
+                Voltar para o login
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+
+<script>
+
+/* =====================================================
+   RECUPERAÇÃO DE SENHA
+===================================================== */
+
+function enviarRecuperacao(event) {
+
+    event.preventDefault();
+
+
+    const email =
+        document
+            .getElementById("email")
+            .value
+            .trim();
+
+
+    const button =
+        document
+            .getElementById("submitButton");
+
+
+    if (!email) {
+
+        mostrarMensagem(
+            "Digite seu e-mail."
+        );
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+
+    button.textContent =
+        "Enviando...";
+
+
+    /*
+     * Simulação da solicitação.
+     *
+     * Para funcionar com banco de dados,
+     * este ponto deverá chamar o backend
+     * responsável pelo envio do e-mail.
+     */
+
+    setTimeout(() => {
+
+        document
+            .getElementById("emailConfirm")
+            .textContent =
+                email;
+
+
+        document
+            .getElementById("recoveryForm")
+            .style.display =
+                "none";
+
+
+        document
+            .getElementById("success")
+            .classList
+            .add("show");
+
+
+    }, 1200);
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+
+function mostrarMensagem(mensagem) {
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent =
+        mensagem;
+
+
+    toast.classList.add("show");
+
+
+    clearTimeout(toastTimer);
+
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 3000);
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+
